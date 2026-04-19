@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>DITS · 일시 점검 중</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0a1929;
+      --surface: #0f2942;
+      --text: #e8f0f7;
+      --muted: #93a8bd;
+      --accent: #4db6ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #050d18 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+    .icon {
+      font-size: 44px;
+      margin-bottom: 16px;
+      filter: grayscale(0.3);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .meta {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .timestamp {
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon">⛵︎</div>
+    <h1>일시 점검 중</h1>
+    <p>다이빙 정보 서비스가 잠시 멈췄어요.</p>
+    <p>곧 정상 복구됩니다. 잠시 후 다시 시도해 주세요.</p>
+    <div class="meta">
+      운영 상태: <a href="https://status.heeho.net" target="_blank" rel="noopener">status.heeho.net</a><br />
+      문의: <a href="mailto:ghdi7662@gmail.com">ghdi7662@gmail.com</a>
+      <div class="timestamp" id="t"></div>
+    </div>
+  </main>
+  <script>
+    document.getElementById("t").textContent = new Date().toISOString();
+    setTimeout(() => location.reload(), 60000);
+  </script>
+</body>
+</html>
